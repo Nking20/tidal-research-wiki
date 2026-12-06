@@ -55,3 +55,9 @@ import NurseryGallery, {tidalSpecimens} from '@site/src/components/NurseryGaller
 ## 扩展物种
 
 炼狱培育另外增加炽足兽、岩浆怪、霜烬螈和绯壳甲虫，见[炼狱样本图鉴](../infernal-nursery/specimens.md)
+
+## 鹦鹉螺驯养与乘骑
+
+在海里找到鹦鹉螺后，可用河豚或河豚桶驯养。成年鹦鹉螺可以装鞍，驯养者空手右键骑乘，潜行右键打开装备栏。
+
+装备槽可放鞍和一件鹦鹉螺护甲，护甲有铜、铁、金、钻石和下界合金五种。骑乘时有鹦鹉螺呼吸效果，可暂停正常的水下氧气消耗。

@@ -10,7 +10,7 @@ import NurseryGallery, {tidalStarter} from '@site/src/components/NurseryGallery'
 
 潮汐培育围绕水域采样、照料样本、收获材料、收藏基因和海洋园艺展开
 
-本节对应 **Tidal Nursery 1.0.8-alpha / Minecraft 1.21.1 / NeoForge 21.1.219**，安装与依赖见[兼容说明](./compatibility.md)
+本节对应 **Tidal Nursery 1.0.9-beta.1 / Minecraft 1.21.1 / NeoForge 21.1.219**，安装与依赖见[兼容说明](./compatibility.md)
 
 ## 第一次游玩
 
@@ -55,3 +55,8 @@ import NurseryGallery, {tidalStarter} from '@site/src/components/NurseryGallery'
 | 为整合包增加配方 | [数据包扩展](./datapack.md) |
 
 JEI 用于查具体配方和加工分类，Jade 显示现场培养状态，详细基因效果在设备详情界面的悬浮提示中查看
+
+## 阻水和海中骑乘
+
+- [阻水胶](./building.md#阻水胶)可用于隔开水流和生物，玩家和掉落物可以穿过
+- [鹦鹉螺驯养与乘骑](./specimens.md#鹦鹉螺驯养与乘骑)介绍河豚驯养、装鞍和护甲

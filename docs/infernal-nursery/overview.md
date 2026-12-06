@@ -10,7 +10,7 @@ import NurseryGallery, {infernalStarter} from '@site/src/components/NurseryGalle
 
 炼狱培育是潮汐培育的下界扩展，将采样、成长与基因收藏接入熔育槽，培养重点由水量和光照转向温度与介质
 
-本节对应 **Infernal Nursery 0.4.5-alpha / Tidal Nursery 1.0.8-alpha / Minecraft 1.21.1 NeoForge**，依赖和安装见[兼容说明](./compatibility.md)
+本节对应 **Infernal Nursery 0.4.6-beta.1 / Tidal Nursery 1.0.9-beta.1 / Minecraft 1.21.1 NeoForge**，依赖和安装见[兼容说明](./compatibility.md)
 
 除了培养四种样本，还可以培育菌丛、寻找灰烬菌并催生巨菌、加工菌木和火山角砾岩、制作菌食料理，以及使用灰烬菌船和菌膜滑翔伞旅行
 
@@ -48,3 +48,8 @@ import NurseryGallery, {infernalStarter} from '@site/src/components/NurseryGalle
 - [灰烬遗迹与猪灵交易](./exploration.md)
 - [安装、配置和兼容](./compatibility.md)
 - [共用基因系统 2.0](../tidal-nursery/genetics.md)
+
+## 索道与实用装置
+
+- [索道](./travel.md#索道)适合跨过沟谷、岩浆和高差，能从支点或绳索中途搭乘
+- [实用装置](./building.md#实用装置)介绍吸熔石、爆炸熔岩石和储火罐
