@@ -122,7 +122,6 @@ const sidebars: SidebarsConfig = {
           items: ['relict/equipment', 'relict/nostalgia'],
         },
         'relict/compatibility',
-          'relict/writing-entries',
       ],
     },
     'changelog',
