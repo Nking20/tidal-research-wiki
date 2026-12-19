@@ -36,7 +36,7 @@ title: 样例
 }
 ```
 
-界面会显示 `I`、`II`、`III` 三个按钮，实际分别对应原始等级 1、3、5。
+悬停未观测卡时会显示 `I`、`III`、`V` 三个等级按钮。
 
 ## 48 小时刷新一次
 
@@ -111,31 +111,48 @@ title: 样例
 - 浅潮、回潮、深潮分别消耗100、400、1000潮汐值。
 - 锁定成本会按序列递增。
 - 双刷、三刷和偏流会根据使用次数继续增加成本。
-- 创造模式是否无视成本由 `tidal_spin.json5` 中的 `creative_free` 控制。
+- 创造模式的入场和操作成本分别由 `tidal_spin.json` 中的 `entry.creative_free`、`costs.creative_free` 控制。
 
-## 河神概率与结果权重
+## 被动观测与保留
+
+在 `trsset.json` 中设置：
 
 ```json
 {
-  "enabled": true,
-  "encounter_chance_percent": 3,
-  "bottle_chance_percent": 6,
-  "cautious_satisfaction_percent": 55,
-  "greedy_satisfaction_percent": 30,
-  "blessing_weight": 40,
-  "bounty_weight": 40,
-  "gift_weight": 20,
-  "misfortune_weight": 50,
-  "confiscated_weight": 50
+  "cards": {
+    "passive_observe": {
+      "enabled": true,
+      "interval_minutes": 60,
+      "count_min": 1,
+      "count_max": 2,
+      "max_level": 2,
+      "higher_level_chance_percent": 20,
+      "limit_per_refresh": 4
+    },
+    "preserve": {
+      "limit_per_refresh": 2,
+      "cost_by_level": [20, 35, 60, 100, 160]
+    }
+  }
 }
 ```
 
-说明：
+## 规则奖励条目
 
-- 先判断自然河神；未触发时才判断漂流瓶。
-- 满意后只在幸运、额外渔获和赠礼中抽取一种结果。
-- 不满意后只在霉运和没收中抽取一种结果。
-- 这些数值是权重或百分比，不需要相加为100。
+以下条目可以添加到 `tidal_pools.json` 的正常奖励池中。兑换后获得一次单张观测 50% 折扣。
+
+```json
+{
+  "type": "modifier",
+  "modifier": "observe_discount",
+  "value": 50,
+  "weight": 3,
+  "count_min": 1,
+  "count_max": 1,
+  "price_min": 1,
+  "price_max": 2
+}
+```
 
 ## 检查配置
 

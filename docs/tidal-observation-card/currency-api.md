@@ -8,7 +8,7 @@ title: 虚拟货币与兼容 API
 
 ## 使用 VSS 虚拟货币
 
-安装 ViScriptShop 后，在服务端的 `config/trs/tidal_levels.json5` 中定义一个货币别名：
+安装 ViScriptShop 后，在服务端的 `config/trs/tidal_levels.json` 中定义一个货币别名：
 
 ```json5
 {
@@ -62,6 +62,17 @@ title: 虚拟货币与兼容 API
 ```
 
 随后把等级中的 `observe_currency` 或 `redeem_currency` 写成 `ftb_money`。TRS 会使用 FTB Library 当前有效的 CurrencyProvider。
+
+## AE2 与 Refined Storage 无线物品支付
+
+等级使用实体物品货币时，TRS 会先使用玩家随身物品，余额不足的部分可从一个可访问的无线网络扣除。
+
+- AE2（应用能源 2）：支持无线终端、无线合成终端，需要终端已绑定且网络当前可连接。
+- Refined Storage（精致存储）：支持无线网格、创造无线网格，需要有效连接、供电及打开和提取权限。
+- 支持的终端需要随身携带。支付仍遵循对应网络的连接、范围、能源与权限要求。
+- 一次支付的缺口需要由一个网络完整补足。观测和兑换都可使用物品货币的无线支付，代券仍从随身物品中消耗。
+
+例如将等级货币设置为 `minecraft:gold_ingot`，携带已绑定且可用的无线终端时，背包不足的金锭可以从网络中扣除。
 
 ## 接入其他模组的货币
 
@@ -122,7 +133,7 @@ InterModComms.sendTo(
 }
 ```
 
-Provider ID 必须唯一。`balance`、`consume` 和可选的 `grant` 都会在服务端线程调用；`consume` 应只在能够完整扣除请求数量时返回 `true`，不要执行部分扣款。Provider 还可以实现 `displayIcon`、`canGrant` 和 `grant`，供货币奖励与界面显示使用。
+Provider ID 必须唯一。`balance`、`consume` 和可选的 `grant` 都会在服务端线程调用；`consume` 应只在能够完整扣除请求数量时返回 `true`，不要执行部分扣款。Provider 可以实现 `displayIcon` 提供界面图标，以及 `canGrant` 和 `grant` 处理货币奖励和退款。需要退款能力的兑换（如状态效果、经验或货币奖励）要求货币 Provider 支持返还余额。扣款和入账失败或抛出异常时，Provider 的余额必须保持原值。
 
 ## 常见问题
 
