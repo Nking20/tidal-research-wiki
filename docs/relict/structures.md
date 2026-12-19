@@ -22,9 +22,9 @@ sidebar_position: 4
 | 幽居小屋 | 平原、森林、白桦林 | 一至两名黑面史蒂夫，补给包括熟肉、面包、旧煤或铁锭。 | `relict:shadow_lodge` |
 | 山脚旧哨室 | 雪原、山脉和部分森林的坡脚 | 四肢乱晃史蒂夫刷怪笼、补给箱和路线箱。 | `relict:hillside_spawner_room` |
 | 废弃采矿庇护所 | 雪原、山脉和部分森林的坡脚 | 旧铁镐和火把，偶尔能遇见旧界旅人。 | `relict:tutorial_mining_shelter` |
-| 沙漠神殿 | 旧沙漠 | 地下宝箱可能有钻石、绿宝石、铁金锭和岁月尘。 | `relict:old_desert_temple` |
+| 沙漠神殿 | 旧沙漠 | 地下宝箱可能有钻石、绿宝石、铁金锭、岁月尘和历史饰品。 | `relict:old_desert_temple` |
 | 丛林神庙 | 经典丛林 | 发射器和拉杆机关，宝箱可能有马具、马铠、矿物和岁月尘。 | `relict:classic_jungle_temple` |
-| 旧要塞 | 多数陆地群系的地下，按 52 区块的网格尝试生成 | 石砖通道、图书馆、末地传送门房间。走廊箱可能有钻石，图书馆箱有书、纸和指南针。 | `relict:old_stronghold` |
+| 旧要塞 | 多数陆地群系的地下，按 52 区块的网格尝试生成 | 石砖通道、图书馆、末地传送门房间。走廊箱可能有钻石，图书馆箱有书、纸、指南针和历史饰品。 | `relict:old_stronghold` |
 | 砖块金字塔 | 只在 X、Z 都为非负的区域，按固定网格找 | 砖砌阶梯地标，候选位置不随世界种子变化。 | `relict:brick_pyramid` |
 | 石塔 | 平原、沙漠、森林、白桦林、雪原、雨林 | 从开阔地寻找竖直石塔轮廓。 | `relict:old_stone_tower` |
 | 苔石坟墓 | 与旧屋相同的群系 | 小型地表遗迹，在低视野或植被密集处容易错过。 | `relict:old_grave` |
@@ -32,6 +32,33 @@ sidebar_position: 4
 ### 建筑间距
 
 旧屋和农舍的候选网格分别为 14、15 区块，旧村庄为 17 区块，沙漠神殿为 23 区块，丛林神庙为 26 区块。两种农舍共用一张网格。每个候选还要过群系、地形和附近结构的检查，所以在合适的群系里也可能连续几片都找不到建筑。
+
+## 历史地标
+
+旧世界中还能找到历史遗址和其他探索地标。携带[旧界地标地图](./old-world.md#旧界地标地图)探索时，地图会以各自的像素图案标记发现的地标。以下均为可以用 `/locate structure` 查询的结构 ID。
+
+| 地标 | 注册 ID |
+| --- | --- |
+| 摩艾石像遗址 | `relict:moai` |
+| 狮身人面像 | `relict:sphinx` |
+| 巨石阵 | `relict:stonehenge` |
+| 方尖碑 | `relict:obelisk` |
+| 史前石棚 | `relict:dolmen` |
+| 哥贝克力石阵 | `relict:gobekli_tepe` |
+| 蒂瓦纳库太阳门 | `relict:tiwanaku_sun_gate` |
+| Notch 的庄园 | `relict:notch_manor` |
+| 人类庄园 | `relict:human_manor` |
+| 人类小聚落 | `relict:human_hamlet` |
+| 人类采矿屋 | `relict:human_mining_house` |
+| 伐木场 | `relict:lumber_mill` |
+| 铁路货站 | `relict:rail_depot` |
+| 海岸灯塔 | `relict:coast_light` |
+
+例如，在其他维度寻找狮身人面像时可以用：
+
+```mcfunction
+/execute in relict:old_world run locate structure relict:sphinx
+```
 
 ## 旧主机版教程遗迹研究
 
@@ -58,6 +85,18 @@ sidebar_position: 4
 - **25%** 出 1～3 个岁月尘。
 
 通过放置检查的地牢有 **25%** 会成为友爱地牢。石英房里有工作台、熔炉和空刷怪笼。箱子沿用上面的奖池，另外有 **35%** 概率装着 2～4 支[爱心箭](./april-fools.md#爱心箭)。
+
+## 历史饰品的箱子来源
+
+金戒指和金徽章是低概率收藏品。下列战利品表中，每个箱子有 **10%** 概率额外抽取一件饰品，金戒指与金徽章等权，各约 **5%**，每箱至多一件。
+
+| 箱子 | 战利品表 ID |
+| --- | --- |
+| 普通旧地牢补给箱 | `relict:chests/old_dungeon` |
+| 旧沙漠神殿宝箱 | `relict:chests/old_desert_temple` |
+| 旧要塞图书馆箱 | `relict:chests/old_stronghold_library` |
+
+这些饰品的额外奖励池独立于原有战利品，其他箱子奖励仍可照常出现。
 
 ## 岁月尘的箱子来源
 

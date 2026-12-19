@@ -30,6 +30,16 @@ sidebar_position: 2
 
 拆掉相册会关闭这一侧的入口。用「旧世界开局」预设直接出生在旧界时，也可以按第 2 步建立第一扇返程门。
 
+## 旧界考察手册
+
+安装 Minecraft 1.21.1 的 NeoForge 版 Patchouli 后，可以用一本书与一个指南针无序合成「旧界考察手册」，也能在 Relict 主创造栏获得。手册内含九章索引、地理、历史、生物、遗迹、设备和藏品资料，支持简体中文及英文。首次探索可以从「初入旧界」开始。手册的 ID 为 `relict:field_guide`，之前制作的手册可继续使用。
+
+```mcfunction
+/give @s patchouli:guide_book[patchouli:book="relict:field_guide"]
+```
+
+Patchouli 是可选依赖。未安装时，手册配方不会出现，旧界探索与其他功能照常运行。
+
 ## 卡在门口时
 
 | 现象 | 怎么办 |

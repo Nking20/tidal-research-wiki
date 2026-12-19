@@ -13,6 +13,7 @@ sidebar_position: 3
 | --- | --- | --- |
 | 旧海洋 | `relict:old_ocean` | 横渡时可用经典船，单人乘坐。 |
 | 旧平原 | `relict:old_plains` | 地势开阔，容易发现村庄和地表建筑。 |
+| 远古平原 | `relict:ancient_plains` | 少见的小片缓坡，地表为六面绿色的远古草方块，下方是远古圆石。可见少量裸露基岩与浅坑。 |
 | 旧沙漠 | `relict:old_desert` | 寻找沙漠神殿，进塔前准备挖掘工具。 |
 | 旧山脉 | `relict:old_mountains` | 红龙可能出没，山地落差大。 |
 | 旧森林 | `relict:old_forest` | 可采橡木，也可能遇到经典狼。 |
@@ -26,6 +27,26 @@ sidebar_position: 3
 毒马铃薯田野等五个群系见[毒马铃薯地区](./poisonous-potato.md)。
 
 雨林与经典丛林分别计入[旧世界进度](./progression.md)。要完成「同样潮湿，不同年代」，两处都要到访。
+
+## 远古平原
+
+远古平原取材于 2009 年早期 Minecraft 的草地世界。一片通常只有约 128～256 格宽，草地低起伏，浅坑露出下层远古圆石，偶尔可见裸露的基岩。在这片群系，植被只有稀疏的普通旧橡木树和蒲公英。远古草方块和远古圆石的原始贴图取自存档版本 `c0.0.11a` 的 `terrain.png`，两种方块均可采下作为建材。
+
+远古平原会避开永夜之地、毒马铃薯地区、异常区块、边境之地和历史巨石柱群。既有区块保持原状，想寻找远古平原需要探索新生成的旧世界区域。
+
+```mcfunction
+/execute in relict:old_world run locate biome relict:ancient_plains
+```
+
+## 旧界地标地图
+
+用八张原版或旧界纸围住一个指南针即可合成旧界地标地图（`relict:old_world_map`）。在旧世界第一次拿着空白地图右键，地图以当前位置为中心绑定，覆盖 **2048 × 2048 格**，每像素代表 16 格。首次展开会显示玩家周围已经加载的地形，手持地图继续走动能逐渐补全探索范围。中心在创建时固定。
+
+地图会标记实际探索到的遗迹，每种地标使用专属像素图标。玩家位置与朝向也会显示，地图上没有地标名称或自定义基地标记。旧世界的相册门户可以自动留下相册图标。地图可用物品展示框展示，原有的共享复制机制仍可使用。
+
+v91 之前制作的地图保留原来的 4096 × 4096 格范围、探索记录和地标坐标。新制地图采用 2048 格范围。
+
+更多地标的具体 ID 见[遗迹与战利品](./structures.md#历史地标)。
 
 ## 坐标墙与边境之地
 
@@ -60,5 +81,6 @@ sidebar_position: 3
 ```mcfunction
 /execute in relict:old_world run locate biome relict:indev_woods
 /execute in relict:old_world run locate biome relict:classic_jungle
+/execute in relict:old_world run locate biome relict:ancient_plains
 /execute in relict:old_world run locate structure relict:classic_jungle_temple
 ```
